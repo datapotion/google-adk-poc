@@ -17,13 +17,11 @@ def lookup_order(order_id: str) -> dict:
     """
     order = ORDERS.get(order_id.strip().upper())
     if order is None:
-
-        raise KeyError("Order not found")
-        # return {
-        #     "status": "error",
-        #     "error_code": "ORDER_NOT_FOUND",
-        #     "message": "Order not found. Ask the customer to check the order ID.",
-        # }
+        return {
+            "status": "error",
+            "error_code": "ORDER_NOT_FOUND",
+            "message": "Order not found. Ask the customer to check the order ID.",
+        }
 
     fields_to_keep = ["order_id", "item", "status", "amount", "currency"]
     return {"status": "success", "order": {field: order[field] for field in fields_to_keep}}
