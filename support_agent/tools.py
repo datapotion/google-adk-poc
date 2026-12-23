@@ -8,12 +8,7 @@ from .orders import ORDERS
 
 
 def lookup_order(order_id: str) -> dict:
-    """Looks up one order by its ID.
-
-    Use this when the customer asks about an order's status, item or price.
-
-    Args:
-        order_id: The order's ID, for example "ORD-1001".
+    """Gets Data
     """
     order = ORDERS.get(order_id.strip().upper())
     if order is None:

@@ -21,3 +21,4 @@ def final_text(events: list[Event]) -> str:
             parts = event.content.parts or []
             return "".join(part.text for part in parts if part.text and not part.thought)
     return ""
+
