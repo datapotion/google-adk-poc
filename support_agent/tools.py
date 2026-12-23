@@ -8,15 +8,22 @@ from .orders import ORDERS
 
 
 def lookup_order(order_id: str) -> dict:
-    """Gets Data
+    """Looks up one order by its ID.
+
+    Use this when the customer asks about an order's status, item or price.
+
+    Args:
+        order_id: The order's ID, for example "ORD-1001".
     """
     order = ORDERS.get(order_id.strip().upper())
     if order is None:
-        return {
-            "status": "error",
-            "error_code": "ORDER_NOT_FOUND",
-            "message": "Order not found. Ask the customer to check the order ID.",
-        }
+
+        raise KeyError("Order not found")
+        # return {
+        #     "status": "error",
+        #     "error_code": "ORDER_NOT_FOUND",
+        #     "message": "Order not found. Ask the customer to check the order ID.",
+        # }
 
     fields_to_keep = ["order_id", "item", "status", "amount", "currency"]
     return {"status": "success", "order": {field: order[field] for field in fields_to_keep}}
