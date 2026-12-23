@@ -1,0 +1,39 @@
+# Support and refund agent (Google ADK)
+
+A customer support agent built step by step with Google ADK 2.x. It runs on Python, SQLite and a
+Gemini API key, with no cloud infrastructure.
+
+| Step | Topic | Status |
+|---|---|---|
+| 1 | [Agent loop, events, tool calling](docs/step-01-agent-loop.md) | in progress |
+| 2 | Refund tools: errors, retries, idempotency | |
+| 3 | Unit tests and evaluation | |
+| 4 | Sessions, state, memory, context limits | |
+| 5 | Refund process as a workflow graph | |
+| 6 | Human approval, pause and resume | |
+| 7 | Multi-agent patterns, reflection | |
+| 8 | RAG and MCP | |
+| 9 | Security: injection, PII, callbacks, plugins | |
+| 10 | Tracing, cost, model fallback, failure drills | |
+
+## Setup (Cloud Shell, once)
+
+```
+git clone <your repo URL>
+cd google-adk-poc
+python3 --version        # needs 3.11 or newer
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+```
+
+Put your Gemini API key in `.env`.
+
+## Each time
+
+```
+git pull
+source .venv/bin/activate
+pytest
+```
