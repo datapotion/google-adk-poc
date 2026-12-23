@@ -8,11 +8,16 @@ from google.genai import types
 async def run_turn(runner: Runner, user_id: str, session_id: str, text: str) -> list[Event]:
     """Send one user message and return every event the turn produced, in order."""
     message = types.Content(role="user", parts=[types.Part(text=text)])
-    # TODO (exercise 3): run the turn and collect its events.
-    raise NotImplementedError("Exercise 3: write run_turn")
+    all_events: list[Event] = []
+    async for event in runner.run_async(user_id=user_id, session_id=session_id, new_message=message):
+        all_events.append(event)
+    return all_events
 
 
 def final_text(events: list[Event]) -> str:
     """Return the text of the turn's final response, or "" if there isn't one."""
-    # TODO (exercise 3)
-    raise NotImplementedError("Exercise 3: write final_text")
+    for event in reversed(events):
+        if event.is_final_response() and event.content:
+            parts = event.content.parts or []
+            return "".join(part.text for part in parts if part.text and not part.thought)
+    return ""

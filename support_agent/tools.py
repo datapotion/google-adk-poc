@@ -8,32 +8,21 @@ from .orders import ORDERS
 
 
 def lookup_order(order_id: str) -> dict:
-    """This tool lookups the orders and returns a dict.
-    Looks up one order by its ID. Use this when the customer asks about ____.
+    """Looks up one order by its ID.
+
+    Use this when the customer asks about an order's status, item or price.
 
     Args:
-    order_id: The order's ID, for example "ORD-1001".
-    
-    {"status": "success", "order": {...}} if order is found.In case not found it returns dict {"status": "error", "error_code": "ORDER_NOT_FOUND", "message": "..."}
+        order_id: The order's ID, for example "ORD-1001".
     """
-    # TODO (exercise 1). See docs/step-01-agent-loop.md for the contract and hints.
+    order = ORDERS.get(order_id.strip().upper())
+    if order is None:
+        return {
+            "status": "error",
+            "error_code": "ORDER_NOT_FOUND",
+            "message": "Order not found. Ask the customer to check the order ID.",
+        }
 
-    import re
-    
-    try:
-        id = order_id.strip().upper()
-        
-        found = ORDERS.get(id)
-        if found is None:
-            raise " Order not found"
-
-        fields_to_keep = ['order_id','item','status','amount','currency']
-    
-        _found = {x:found[x] for x in fields_to_keep}
-        return {"status": "success", "order": _found}
-
-        
-            
-    except Exception as e:
-        return{"status": "error", "error_code": "ORDER_NOT_FOUND", "message": "The requested order not found. Please ask the user to enter correct order id."}
+    fields_to_keep = ["order_id", "item", "status", "amount", "currency"]
+    return {"status": "success", "order": {field: order[field] for field in fields_to_keep}}
 
