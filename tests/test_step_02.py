@@ -14,6 +14,7 @@ from support_agent.agent import INSTRUCTION, root_agent
 from support_agent.payments import FakePayments, PermanentPaymentError, TemporaryPaymentError
 from support_agent.refund_store import RefundStore
 from support_agent.refunds import refund_order, refund_with_retry
+from support_agent.tools import lookup_order
 from support_agent.turn import final_text, run_turn
 from tests.scripted_model import ScriptedModel, call_tool, say
 
@@ -120,6 +121,12 @@ def test_exercise_2_docstring_is_written():
     doc = inspect.getdoc(refund_order) or ""
     assert "TODO" not in doc
     assert "order_id" in doc
+
+
+# ---- Break it 3: the lookup owner check ---------------------------------------------------------
+def test_lookup_hides_other_peoples_orders():
+    assert lookup_order("ORD-1004", CUSTOMER) == lookup_order("ORD-9999", CUSTOMER)
+    assert lookup_order("ORD-1004", SimpleNamespace(user_id="customer-2"))["status"] == "success"
 
 
 # ---- Exercise 3: the agent ---------------------------------------------------------------------

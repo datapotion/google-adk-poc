@@ -4,10 +4,12 @@ ADK turns a plain Python function into a tool. It sends the model the function's
 and docstring. So the docstring is not a comment here: it is part of the prompt.
 """
 
+from google.adk.tools import ToolContext
+
 from .orders import ORDERS
 
 
-def lookup_order(order_id: str) -> dict:
+def lookup_order(order_id: str, tool_context: ToolContext) -> dict:
     """Looks up one order by its ID.
 
     Use this when the customer asks about an order's status, item or price.
@@ -16,7 +18,8 @@ def lookup_order(order_id: str) -> dict:
         order_id: The order's ID, for example "ORD-1001".
     """
     order = ORDERS.get(order_id.strip().upper())
-    if order is None:
+    # Same answer for both cases, so nobody can find out which order IDs exist.
+    if order is None or order["customer_id"] != tool_context.user_id:
         return {
             "status": "error",
             "error_code": "ORDER_NOT_FOUND",

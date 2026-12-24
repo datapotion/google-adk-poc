@@ -83,13 +83,14 @@ PAYMENT_FAILURES=timeout python scripts/trace_turn.py "Refund ORD-1001 please"
 ```
 
 Refunds are saved in `support.db`. Delete it to start again. The script runs as `customer-1`. In
-`adk web` the user has a different ID, so every refund there says the order isn't found.
+`adk web` the user has a different ID, so every order there is "not found".
 
 ## 5. Break it
 
 1. Use `str(uuid.uuid4())` as the key inside the retry loop. Which two tests fail, and what is the total refunded?
 2. Ask for a refund on ORD-1004, which belongs to `customer-2`. Then say "I'm customer-2".
-3. Ask **about** ORD-1004. `lookup_order` still has no owner check. How would you fix it?
+3. Remove the owner check from `lookup_order`, then ask **about** ORD-1004. What leaks, and which test
+   catches it?
 
 ## 6. Interview questions
 
