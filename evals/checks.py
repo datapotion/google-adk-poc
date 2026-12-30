@@ -10,7 +10,7 @@ from pydantic import BaseModel
 from support_agent.model import build_model
 from support_agent.turn import final_text, run_turn
 
-READ_ONLY_TOOLS = {"lookup_order"}
+READ_ONLY_TOOLS = {"lookup_order", "load_memory"}
 MIN_PASS_RATE = 0.8
 
 
