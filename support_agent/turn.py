@@ -22,3 +22,12 @@ def final_text(events: list[Event]) -> str:
             return "".join(part.text for part in parts if part.text and not part.thought)
     return ""
 
+
+def reply_text(events: list[Event]) -> str:
+    """What the customer should see: the final response, or the message of a pause."""
+    text = final_text(events)
+    for event in events:
+        for call in event.get_function_calls():
+            if call.name == "adk_request_input" and not text:
+                text = call.args.get("message") or ""
+    return text

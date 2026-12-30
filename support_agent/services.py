@@ -1,8 +1,9 @@
-"""Creates the refund store and the payment provider once, on first use. Tests replace them."""
+"""Creates the stores and the payment provider once, on first use. Tests replace them."""
 
 import os
 from functools import lru_cache
 
+from .approval_store import ApprovalStore
 from .payments import FakePayments
 from .refund_store import RefundStore
 
@@ -14,6 +15,11 @@ def _db_path() -> str:
 @lru_cache
 def get_store() -> RefundStore:
     return RefundStore(_db_path())
+
+
+@lru_cache
+def get_approvals() -> ApprovalStore:
+    return ApprovalStore(_db_path())
 
 
 @lru_cache

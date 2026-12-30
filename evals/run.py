@@ -23,8 +23,8 @@ from google.adk.runners import InMemoryRunner  # noqa: E402
 from evals.cases import CASES, Case  # noqa: E402
 from evals.checks import CaseResult, gate, judge, tool_calls, tools_match  # noqa: E402
 from support_agent.agent import root_agent  # noqa: E402
-from support_agent.services import get_payments, get_store  # noqa: E402
-from support_agent.turn import final_text, run_turn  # noqa: E402
+from support_agent.services import get_approvals, get_payments, get_store  # noqa: E402
+from support_agent.turn import reply_text, run_turn  # noqa: E402
 
 
 def use_new_database(folder: str, failures: list[str]) -> None:
@@ -32,6 +32,7 @@ def use_new_database(folder: str, failures: list[str]) -> None:
     os.environ["SUPPORT_DB"] = str(Path(folder) / "eval.db")
     os.environ["PAYMENT_FAILURES"] = ",".join(failures)
     get_store.cache_clear()
+    get_approvals.cache_clear()
     get_payments.cache_clear()
 
 
@@ -47,12 +48,13 @@ async def run_case(case: Case, agent=root_agent, use_judge: bool = True, judge_m
             for text in case.turns:
                 turn = await run_turn(runner, case.user_id, session.id, text)
                 events += turn
-                transcript += [f"Customer: {text}", f"Agent: {final_text(turn)}"]
+                transcript += [f"Customer: {text}", f"Agent: {reply_text(turn)}"]
             refunded = get_payments().total_refunded_cents()
         finally:
             for name, value in saved.items():
                 os.environ.pop(name, None) if value is None else os.environ.update({name: value})
             get_store.cache_clear()
+            get_approvals.cache_clear()
             get_payments.cache_clear()
 
     problems = []

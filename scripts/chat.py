@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT))
 load_dotenv(ROOT / ".env")  # before the agent is imported
 
 from support_agent.app import APP_NAME, build_runner, save_to_memory  # noqa: E402
-from support_agent.turn import final_text, run_turn  # noqa: E402
+from support_agent.turn import reply_text, run_turn  # noqa: E402
 
 
 async def chat(runner, user_id: str, session_id: str, messages: list[str], save_memory: bool) -> None:
@@ -39,7 +39,7 @@ async def chat(runner, user_id: str, session_id: str, messages: list[str], save_
                 print(f"TOOL:  {call.name}({call.args})")
             if event.error_code:
                 print(f"ERROR: {event.error_code}: {event.error_message}")
-        print(f"AGENT: {final_text(events)}")
+        print(f"AGENT: {reply_text(events)}")
         tokens = [event.usage_metadata.prompt_token_count for event in events if event.usage_metadata]
         print(f"input tokens per model call: {tokens}")
 

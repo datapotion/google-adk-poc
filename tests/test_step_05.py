@@ -14,7 +14,7 @@ from support_agent.agent import INSTRUCTION, root_agent
 from support_agent.payments import FakePayments
 from support_agent.planner import MAX_STEPS, build_plan_workflow
 from support_agent.refund_store import RefundStore
-from support_agent.refund_workflow import RefundRequest, check_order
+from support_agent.refund_workflow import RefundRequest, check_order, refund_workflow
 from support_agent.turn import run_turn
 from tests.scripted_model import ScriptedModel, call_tool, say
 
@@ -39,9 +39,9 @@ async def run(runner, text):
 
 
 async def refund_with_agent(order_id):
-    """The agent asks for one refund. Returns the tool's result and the names of the nodes that ran."""
+    """The agent asks for one refund, using the step 5 graph. Returns the tool's result and the names of the nodes that ran."""
     model = ScriptedModel(model="scripted", replies=[call_tool("refund_order", order_id=order_id), say("ok")])
-    agent = root_agent.clone(update={"model": model})
+    agent = root_agent.clone(update={"model": model, "tools": [refund_workflow]})
     events = await run(InMemoryRunner(agent=agent, app_name="test"), "Refund please")
     result = [r.response for event in events for r in event.get_function_responses()][0]
     nodes = [event.node_info.path.rsplit("/", 1)[-1].split("@")[0]

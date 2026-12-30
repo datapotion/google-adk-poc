@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT))
 load_dotenv(ROOT / ".env")  # before the agent is imported
 
 from support_agent.agent import root_agent as support_agent  # noqa: E402
-from support_agent.services import get_payments, get_store  # noqa: E402
+from support_agent.services import get_approvals, get_payments, get_store  # noqa: E402
 
 _folder = tempfile.TemporaryDirectory()
 _seen_sessions: set[str] = set()
@@ -30,6 +30,7 @@ def use_new_database_for_new_sessions(callback_context) -> None:
     _seen_sessions.add(session_id)
     os.environ["SUPPORT_DB"] = str(Path(_folder.name) / f"{len(_seen_sessions)}.db")
     get_store.cache_clear()
+    get_approvals.cache_clear()
     get_payments.cache_clear()
 
 

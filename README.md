@@ -9,8 +9,8 @@ Gemini API key, with no cloud infrastructure.
 | 2 | [Refund tools: errors, retries, idempotency](docs/step-02-refund-tools.md) | done |
 | 3 | [Unit tests and evaluation](docs/step-03-evals.md) | done |
 | 4 | [Sessions, state, memory, context limits](docs/step-04-sessions-memory.md) | done |
-| 5 | [Refund process as a workflow graph](docs/step-05-workflow-graph.md) | in progress |
-| 6 | Human approval, pause and resume | |
+| 5 | [Refund process as a workflow graph](docs/step-05-workflow-graph.md) | done |
+| 6 | [Human approval, pause and resume](docs/step-06-human-approval.md) | in progress |
 | 7 | Multi-agent patterns, reflection | |
 | 8 | RAG and MCP | |
 | 9 | Security: injection, PII, callbacks, plugins | |

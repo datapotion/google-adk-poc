@@ -17,7 +17,7 @@ load_dotenv(ROOT / ".env")  # must happen before the agent is imported: it reads
 from google.adk.runners import InMemoryRunner  # noqa: E402
 
 from support_agent.agent import root_agent  # noqa: E402
-from support_agent.turn import final_text, run_turn  # noqa: E402
+from support_agent.turn import reply_text, run_turn  # noqa: E402
 
 USER_ID = "customer-1"
 
@@ -56,7 +56,7 @@ async def main(questions: list[str]) -> None:
         for number, event in enumerate(events, start=1):
             show(number, event)
         model_calls = sum(1 for event in events if event.usage_metadata)
-        print(f"\nmodel calls: {model_calls}\nANSWER: {final_text(events)}")
+        print(f"\nmodel calls: {model_calls}\nANSWER: {reply_text(events)}")
 
 
 if __name__ == "__main__":

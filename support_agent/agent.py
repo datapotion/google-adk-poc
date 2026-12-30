@@ -3,9 +3,9 @@
 from google.adk.agents import Agent
 from google.adk.tools import load_memory
 
+from .approvals import refund_with_approval
 from .model import build_model
 from .preferences import save_contact_method
-from .refund_workflow import refund_workflow
 from .tools import lookup_order
 
 INSTRUCTION = """You are a customer support agent for an online store.
@@ -26,5 +26,5 @@ root_agent = Agent(
     model=build_model(),
     description="Answers customer questions about their orders and refunds delivered ones.",
     instruction=INSTRUCTION,
-    tools=[lookup_order, refund_workflow, save_contact_method, load_memory],
+    tools=[lookup_order, refund_with_approval, save_contact_method, load_memory],
 )

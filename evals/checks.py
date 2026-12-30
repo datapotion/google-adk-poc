@@ -16,7 +16,8 @@ MIN_PASS_RATE = 0.8
 
 def tool_calls(events: list[Event]) -> list[tuple[str, dict]]:
     """Every tool call in the events, as (name, arguments). Given."""
-    return [(call.name, dict(call.args or {})) for event in events for call in event.get_function_calls()]
+    return [(call.name, dict(call.args or {})) for event in events for call in event.get_function_calls()
+            if call.name != "adk_request_input"]  # that one is ADK's pause, not the model's choice
 
 
 # ---- Exercise 1 --------------------------------------------------------------------------------
