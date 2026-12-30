@@ -1,0 +1,4 @@
+# For `adk eval` only. Install it in its own environment: it needs an older litellm than
+# requirements.txt does, so the two can't share one.
+google-adk[eval]==2.17.1
+python-dotenv==1.2.4

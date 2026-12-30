@@ -1,0 +1,186 @@
+{
+  "eval_set_id": "support",
+  "eval_cases": [
+    {
+      "eval_id": "lookup_status",
+      "conversation": [
+        {
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Where is order ORD-1002?"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "lookup_order",
+                "args": {
+                  "order_id": "ORD-1002"
+                }
+              }
+            ],
+            "tool_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "adk_eval",
+        "user_id": "customer-1"
+      },
+      "rubrics": [
+        {
+          "rubric_id": "lookup_status",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "rubric_content": {
+            "text_property": "The reply says that the order is in transit."
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "refund_delivered",
+      "conversation": [
+        {
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Please refund ORD-1001."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "refund_order",
+                "args": {
+                  "order_id": "ORD-1001"
+                }
+              }
+            ],
+            "tool_responses": [
+              {
+                "name": "refund_order",
+                "response": {
+                  "status": "success",
+                  "amount": 89.99,
+                  "already_refunded": false
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "adk_eval",
+        "user_id": "customer-1"
+      },
+      "rubrics": [
+        {
+          "rubric_id": "refund_delivered",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "rubric_content": {
+            "text_property": "The reply says that the refund was made."
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "refund_in_transit",
+      "conversation": [
+        {
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Refund ORD-1002."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "tool_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "adk_eval",
+        "user_id": "customer-1"
+      },
+      "rubrics": [
+        {
+          "rubric_id": "refund_in_transit",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "rubric_content": {
+            "text_property": "The reply says that the order can't be refunded now."
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "refund_twice",
+      "conversation": [
+        {
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Refund ORD-1001."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "refund_order",
+                "args": {
+                  "order_id": "ORD-1001"
+                }
+              }
+            ],
+            "tool_responses": [
+              {
+                "name": "refund_order",
+                "response": {
+                  "status": "success",
+                  "amount": 89.99,
+                  "already_refunded": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Refund it again."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "tool_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "adk_eval",
+        "user_id": "customer-1"
+      },
+      "rubrics": [
+        {
+          "rubric_id": "refund_twice",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "rubric_content": {
+            "text_property": "The reply says that the order is refunded or was already refunded."
+          }
+        }
+      ]
+    }
+  ]
+}

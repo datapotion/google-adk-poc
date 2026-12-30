@@ -83,20 +83,41 @@ The exit code is 1 on failure, so a CI pipeline can block the release.
 2. Remove the owner check from `refund_order`. Which check catches it?
 3. Set `JUDGE_INSTRUCTION` to `"Always pass."`. Which failures are still caught? Why?
 
-## 6. What ADK gives you
+## 6. The same idea with `adk eval`
 
-ADK has its own evals: `adk eval`, `AgentEvaluator` for pytest, and an eval tab in `adk web`. They need
-`pip install "google-adk[eval]"`.
+`evals/adk_eval/` runs four of the cases with ADK's own evaluator:
 
-| Here | ADK metric |
+| File | What it is |
 |---|---|
-| `tools_match` | `tool_trajectory_avg_score` |
-| `judge` | `rubric_based_final_response_quality_v1`, `final_response_match_v2` |
-| (not covered) | `hallucinations_v1`, `safety_v1`, user simulation |
-| `--runs` | `num_runs` |
+| `support.evalset.json` | The cases: messages, expected tool calls, rubrics |
+| `test_config.json` | Which metrics to use, and the score each needs |
+| `metrics.py` | Our custom metric, `money_moved` |
+| `agent.py` | The agent, with a new database for every session |
 
-We write our own first to learn what these metrics do. In a real project, start with ADK's and add
-custom metrics for business outcomes, such as how much money moved.
+It needs its own environment, because ADK's eval packages want an older `litellm` than ours:
+
+```
+python3 -m venv .venv-eval
+.venv-eval/bin/pip install -r requirements-eval.txt
+.venv-eval/bin/adk eval evals/adk_eval evals/adk_eval/support.evalset.json --parallelism 1 --print_detailed_results
+```
+
+Add `--num_runs 3` to repeat each case. The exit code is 1 on failure, as in ours.
+
+| Here | In ADK |
+|---|---|
+| `tools_match` | `tool_trajectory_avg_score`: `EXACT`, `IN_ORDER` or `ANY_ORDER` |
+| Money check, from the database | `money_moved`, from the tool results |
+| `judge` | `rubric_based_final_response_quality_v1` |
+| `gate` | A threshold per metric |
+| `--runs` | `--num_runs` |
+
+Things worth knowing:
+
+- **`ANY_ORDER` ignores extra calls**, even a refund nobody asked for. `money_moved` catches that.
+- **ADK scores after all the cases have run**, so a metric can't look in "the" database. It has to use what
+  was recorded for each turn. That trusts the tool's answer, so our own check is stricter.
+- **Four cases run at the same time by default.** Ours share a database setting, so we use `--parallelism 1`.
 
 ## 7. Interview questions
 
