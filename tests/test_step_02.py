@@ -131,7 +131,8 @@ def test_lookup_hides_other_peoples_orders():
 
 # ---- Exercise 3: the agent ---------------------------------------------------------------------
 def test_exercise_3_agent_can_refund():
-    assert refund_order in root_agent.tools
+    names = [getattr(tool, "name", None) or tool.__name__ for tool in root_agent.tools]
+    assert "refund_order" in names  # a function in step 2, a workflow since step 5
     assert "can't refund" not in INSTRUCTION, "the instruction still says it can't refund"
 
 

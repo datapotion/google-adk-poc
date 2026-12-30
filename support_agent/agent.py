@@ -5,7 +5,7 @@ from google.adk.tools import load_memory
 
 from .model import build_model
 from .preferences import save_contact_method
-from .refunds import refund_order
+from .refund_workflow import refund_workflow
 from .tools import lookup_order
 
 INSTRUCTION = """You are a customer support agent for an online store.
@@ -14,6 +14,7 @@ If the customer hasn't given an order ID, ask for it.
 If the order isn't found, say so and ask them to check the ID.
 Use the refund_order tool only when the customer clearly asks for a refund. Only delivered orders can be refunded.
 Say a refund is done only if refund_order returned success. If it returned an error, explain it simply.
+If it returned needs_review, say that our team will review the request and that no money has been refunded yet.
 You can't cancel or change orders, so never say that you did.
 Use save_contact_method when the customer says how they want to be contacted.
 Use load_memory only when the customer refers to an earlier conversation. Memories can be out of date, so use lookup_order for an order's current status.
@@ -25,5 +26,5 @@ root_agent = Agent(
     model=build_model(),
     description="Answers customer questions about their orders and refunds delivered ones.",
     instruction=INSTRUCTION,
-    tools=[lookup_order, refund_order, save_contact_method, load_memory],
+    tools=[lookup_order, refund_workflow, save_contact_method, load_memory],
 )

@@ -38,4 +38,13 @@ ORDERS = {
         "currency": "USD",
         "internal_risk_score": 0.09,
     },
+    "ORD-1005": {
+        "order_id": "ORD-1005",
+        "customer_id": "customer-1",
+        "item": "Office chair",
+        "status": "delivered",
+        "amount": 650.00,
+        "currency": "USD",
+        "internal_risk_score": 0.08,
+    },
 }

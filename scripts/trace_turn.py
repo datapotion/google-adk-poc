@@ -23,7 +23,7 @@ USER_ID = "customer-1"
 
 
 def show(number: int, event) -> None:
-    final = "  <- final response" if event.is_final_response() else ""
+    final = "  <- final response" if event.is_final_response() and event.content else ""
     print(f"\n[{number}] author={event.author}{final}")
     for part in (event.content.parts if event.content else None) or []:
         if part.function_call:
@@ -32,6 +32,12 @@ def show(number: int, event) -> None:
             print(f"    TOOL RESULT  {json.dumps(part.function_response.response)}")
         elif part.text:
             print(f"    {'THOUGHT' if part.thought else 'TEXT':<12} {part.text.strip()}")
+    if event.author not in ("user", root_agent.name) and event.node_info.path:  # a workflow node
+        node = event.node_info.path.rsplit("/", 1)[-1].split("@")[0]
+        if event.output is not None:
+            print(f"    NODE         {node} -> {json.dumps(event.output)}")
+        if event.actions.route is not None:
+            print(f"    ROUTE        {node} -> {event.actions.route}")
     if event.usage_metadata:
         usage = event.usage_metadata
         print(f"    tokens       in={usage.prompt_token_count} out={usage.candidates_token_count}")

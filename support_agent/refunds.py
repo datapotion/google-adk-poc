@@ -1,4 +1,7 @@
-"""The refund tool. See docs/step-02-refund-tools.md."""
+"""Refund logic. See docs/step-02-refund-tools.md.
+
+Since step 5 the agent uses refund_workflow.py, which calls pay_refund.
+"""
 
 import asyncio
 import random
@@ -28,26 +31,10 @@ def _error(error_code: str, message: str) -> dict:
     return {"status": "error", "error_code": error_code, "message": message}
 
 
-async def refund_order(order_id: str, tool_context: ToolContext) -> dict:
-    """Refunds the full price of one delivered order.
-
-    Use this only when the customer clearly asks for a refund.
-
-    Args:
-        order_id: The order's ID, for example "ORD-1001".
-    """
-    order_id = order_id.strip().upper()
-    user_id = tool_context.user_id
-    found = ORDERS.get(order_id)
-
-    # Same answer for both cases, so nobody can find out which order IDs exist.
-    if found is None or found["customer_id"] != user_id:
-        return _error("ORDER_NOT_FOUND", "Order not found. Ask the customer to check the order ID.")
-
-    if found["status"] != "delivered":
-        return _error("NOT_REFUNDABLE", "Only delivered orders can be refunded. Tell the customer.")
-
-    amount_cents = round(found["amount"] * 100)
+async def pay_refund(order: dict) -> dict:
+    """Refund an order that has already been checked. Safe to call twice: it pays only once."""
+    order_id = order["order_id"]
+    amount_cents = round(order["amount"] * 100)
     refund_row = get_store().start(order_id, amount_cents)
     already_refunded = refund_row["status"] == "succeeded"
 
@@ -68,7 +55,29 @@ async def refund_order(order_id: str, tool_context: ToolContext) -> dict:
     return {
         "status": "success",
         "refund_id": refund_id,
-        "amount": found["amount"],
-        "currency": found["currency"],
+        "amount": order["amount"],
+        "currency": order["currency"],
         "already_refunded": already_refunded,
     }
+
+
+async def refund_order(order_id: str, tool_context: ToolContext) -> dict:
+    """Refunds the full price of one delivered order.
+
+    Use this only when the customer clearly asks for a refund.
+
+    Args:
+        order_id: The order's ID, for example "ORD-1001".
+    """
+    order_id = order_id.strip().upper()
+    user_id = tool_context.user_id
+    found = ORDERS.get(order_id)
+
+    # Same answer for both cases, so nobody can find out which order IDs exist.
+    if found is None or found["customer_id"] != user_id:
+        return _error("ORDER_NOT_FOUND", "Order not found. Ask the customer to check the order ID.")
+
+    if found["status"] != "delivered":
+        return _error("NOT_REFUNDABLE", "Only delivered orders can be refunded. Tell the customer.")
+
+    return await pay_refund(found)

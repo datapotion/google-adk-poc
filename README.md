@@ -8,8 +8,8 @@ Gemini API key, with no cloud infrastructure.
 | 1 | [Agent loop, events, tool calling](docs/step-01-agent-loop.md) | done |
 | 2 | [Refund tools: errors, retries, idempotency](docs/step-02-refund-tools.md) | done |
 | 3 | [Unit tests and evaluation](docs/step-03-evals.md) | done |
-| 4 | [Sessions, state, memory, context limits](docs/step-04-sessions-memory.md) | in progress |
-| 5 | Refund process as a workflow graph | |
+| 4 | [Sessions, state, memory, context limits](docs/step-04-sessions-memory.md) | done |
+| 5 | [Refund process as a workflow graph](docs/step-05-workflow-graph.md) | in progress |
 | 6 | Human approval, pause and resume | |
 | 7 | Multi-agent patterns, reflection | |
 | 8 | RAG and MCP | |
