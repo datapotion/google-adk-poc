@@ -33,6 +33,11 @@ class RefundStore:
             row = db.execute("SELECT * FROM refunds WHERE order_id = ?", (order_id,)).fetchone()
             return dict(row)
 
+    def get(self, order_id: str) -> dict | None:
+        with closing(self._connect()) as db:
+            row = db.execute("SELECT * FROM refunds WHERE order_id = ?", (order_id,)).fetchone()
+            return dict(row) if row else None
+
     def mark_succeeded(self, order_id: str, refund_id: str) -> None:
         with closing(self._connect()) as db, db:
             db.execute("UPDATE refunds SET status = 'succeeded', refund_id = ? WHERE order_id = ?",
